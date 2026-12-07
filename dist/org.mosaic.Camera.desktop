@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Câmera
+Name[en]=Camera
+Comment=Fotos e vídeos
+Exec=mosaic-camera
+Icon=/usr/share/mosaic/qml/Mosaic/Controls/icons/camera.svg
+Categories=AudioVideo;Video;Photography;
