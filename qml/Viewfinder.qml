@@ -5,6 +5,7 @@ import Mosaic.Controls
 // Full-screen viewfinder with the phone camera's side column on the right
 // edge: settings, switch camera, flash, photo/video, the big shutter, and
 // the last photo (opens the camera roll). Tap the picture to focus.
+// Always dark with white controls, in both themes (the picture is behind).
 Item {
     id: vf
 
@@ -68,9 +69,9 @@ Item {
         visible: !vf.store.demo && !vf.hasCamera
         spacing: Theme.margin
         width: parent.width * 0.7
-        Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: "Nenhuma câmera encontrada"; textStyle: "mediumLarge" }
+        Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: "Nenhuma câmera encontrada"; textStyle: "mediumLarge"; color: "#ffffff" }
         Label {
-            width: parent.width; horizontalAlignment: Text.AlignHCenter; textStyle: "subtle"
+            width: parent.width; horizontalAlignment: Text.AlignHCenter; textStyle: "subtle"; color: "#99ffffff"
             text: "Em telefones com libcamera, instale o pacote libcamera (com o libcamerify)."
         }
     }
@@ -114,8 +115,8 @@ Item {
                 width: 18; height: 18
                 x: index % 2 === 0 ? 0 : focusRing.width - width
                 y: index < 2 ? 0 : focusRing.height - height
-                Rectangle { width: parent.width; height: 2; color: Theme.foreground; y: index < 2 ? 0 : parent.height - 2 }
-                Rectangle { width: 2; height: parent.height; color: Theme.foreground; x: index % 2 === 0 ? 0 : parent.width - 2 }
+                Rectangle { width: parent.width; height: 2; color: "#ffffff"; y: index < 2 ? 0 : parent.height - 2 }
+                Rectangle { width: 2; height: parent.height; color: "#ffffff"; x: index % 2 === 0 ? 0 : parent.width - 2 }
             }
         }
         SequentialAnimation {
@@ -145,6 +146,7 @@ Item {
         Label {
             text: Math.floor(vf.recordSeconds / 60) + ":" + String(vf.recordSeconds % 60).padStart(2, "0")
             textStyle: "mediumLarge"
+            color: "#ffffff"
             style: Text.Outline; styleColor: "#80000000"
         }
     }
@@ -156,6 +158,7 @@ Item {
         visible: vf.countdown > 0
         text: vf.countdown
         textStyle: "huge"
+        color: "#ffffff"
         font.pixelSize: 140
         style: Text.Outline; styleColor: "#80000000"
     }
@@ -232,7 +235,7 @@ Item {
                 Row {
                     anchors.centerIn: parent
                     spacing: 4
-                    Repeater { model: 3; Rectangle { width: 4; height: 4; radius: 2; color: Theme.foreground } }
+                    Repeater { model: 3; Rectangle { width: 4; height: 4; radius: 2; color: "#ffffff" } }
                 }
             }
             RoundButton {
@@ -248,7 +251,7 @@ Item {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: flash.labels[flash.index]
-                color: Theme.foreground
+                color: "#ffffff"
                 font.family: Theme.fontFamily
                 font.pixelSize: 11
             }
@@ -315,7 +318,7 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 color: "#33ffffff"
-                border.color: Theme.foreground
+                border.color: "#ffffff"
                 border.width: 2
                 clip: true
                 Image {
