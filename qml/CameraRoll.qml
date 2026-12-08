@@ -2,19 +2,20 @@ import QtQuick
 import Mosaic.Controls
 
 // Camera roll: the photos taken, newest first, one per screen; swipe
-// between them. Delete from the app bar.
+// between them. Delete from the app bar. Black behind the photos, as in
+// the full-screen photo viewer, in both themes.
 Rectangle {
     id: roll
     property var store          // CameraStore
     readonly property var photos: store ? JSON.parse(store.photosJson) : []
-    color: Theme.background
+    color: "#000000"
 
     Label {
         anchors.centerIn: parent
         visible: roll.photos.length === 0
         text: "Nenhuma foto ainda"
         textStyle: "mediumLarge"
-        color: Theme.subtle
+        color: "#99ffffff"
     }
 
     ListView {
@@ -47,6 +48,7 @@ Rectangle {
         visible: roll.photos.length > 0
         text: (list.currentIndex + 1) + " de " + roll.photos.length
         textStyle: "subtle"
+        color: "#99ffffff"
     }
 
     AppBar {
