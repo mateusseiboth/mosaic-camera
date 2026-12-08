@@ -53,6 +53,8 @@ Rectangle {
 
     AppBar {
         id: appBar
+        // Over the photos: a dark bar in both themes, glyphs stay white.
+        color: "#cc000000"
         buttons: [
             AppBarButton {
                 icon: "delete"; text: "excluir"
